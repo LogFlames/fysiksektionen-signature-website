@@ -1,54 +1,147 @@
 <!DOCTYPE html>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<html>
-<script src="/signature/signature.js"></script>
+<html lang="sv">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signaturgenerator</title>
+<script src="/signature.js"></script>
+<style>
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+	}
+
+	body {
+		font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+		background: #f5f5f5;
+		color: #1a1a1a;
+		line-height: 1.6;
+	}
+
+	main {
+		max-width: 640px;
+		margin: 0 auto;
+		padding: 3rem 1.5rem;
+	}
+
+	h1 {
+		font-size: 1.75rem;
+		margin-bottom: 0.5rem;
+	}
+
+	h1 span {
+		color: #FF642B;
+	}
+
+	p.description {
+		color: #555;
+		font-size: 0.9rem;
+		margin-bottom: 2rem;
+	}
+
+	h2 {
+		font-size: 1.1rem;
+		font-weight: 600;
+		margin-bottom: 0.75rem;
+		color: #333;
+	}
+
+	.fields {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		margin-bottom: 2.5rem;
+	}
+
+	.field label {
+		display: block;
+		font-size: 0.8rem;
+		font-weight: 500;
+		color: #555;
+		margin-bottom: 0.2rem;
+	}
+
+	.field input {
+		width: 100%;
+		padding: 0.55rem 0.75rem;
+		border: 1.5px solid #ddd;
+		border-radius: 6px;
+		font-size: 0.95rem;
+		font-family: inherit;
+		transition: border-color 0.15s;
+		background: #fff;
+	}
+
+	.field input:focus {
+		outline: none;
+		border-color: #FF642B;
+	}
+
+	#preview {
+		all: initial;
+		display: block;
+		background: #fff;
+		border: 1.5px solid #ddd;
+		border-radius: 8px;
+		padding: 1.25rem;
+		margin-bottom: 0.75rem;
+		min-height: 80px;
+	}
+
+	button {
+		padding: 0.55rem 1.25rem;
+		background: #FF642B;
+		color: #fff;
+		border: none;
+		border-radius: 6px;
+		font-size: 0.9rem;
+		font-family: inherit;
+		font-weight: 500;
+		cursor: pointer;
+		transition: background 0.15s;
+	}
+
+	button:hover {
+		background: #e5551f;
+	}
+</style>
 </head>
 <body>
 
+<main>
+	<h1>Signaturgenerator</h1>
+	<p class="description">Fyll i fälten nedan och klicka på "Kopiera signatur". Klistra sedan in den i Gmail under Settings &rarr; General &rarr; Signature. Du behöver sätta en signatur per mailadress du mailar ifrån.</p>
 
-<h1>Signaturgenerator</h1>
-<p>Sektionen använder sig av mejlsignaturer. För att skapa en signatur: fyll i fälten här, klicka på "Skapa signatur" och sedan på "Kopiera signatur". Denna kan sedan kopieras in i Gmail under “Settings” -> “General” -> “Signature”. Du behöver sätta en signatur per mailadress du mailar ifrån.</p>
+	<h2>Uppgifter</h2>
+	<div class="fields">
+		<div class="field">
+			<label for="name">För- och efternamn</label>
+			<input id="name" oninput="writeSignature();" placeholder="Wolfram Val">
+		</div>
+		<div class="field">
+			<label for="job">Funktionärspost</label>
+			<input id="job" oninput="writeSignature();" placeholder="Valmaskot">
+		</div>
+		<div class="field">
+			<label for="year">År</label>
+			<input id="year" oninput="writeSignature();" placeholder="2025">
+		</div>
+		<div class="field">
+			<label for="mail">Mejladress</label>
+			<input id="mail" oninput="writeSignature();" placeholder="valberedningen@f.kth.se">
+		</div>
+		<div class="field">
+			<label for="phone">Telefonnummer</label>
+			<input id="phone" oninput="writeSignature();" placeholder="123-503 97 22">
+		</div>
+	</div>
 
+	<h2>Förhandsvisning</h2>
+	<div id="preview"></div>
+	<button type="button" onclick="copySignature();">Kopiera signatur</button>
+</main>
 
-<h2>Uppgifter</h2>
-<table>
-	<tr>
-		<td>
-			<input id="name">För- och efternamn (t.ex. Wolfram Val)</input>
-		</td>
-	</tr>
-	<tr>
-		<td>
-			<input id="job">Funktionärspost (t.ex. Valmaskot)</input>
-		</td>
-	</tr>
-	<tr>
-		<td>
-			<input id="year">År (t.ex. 2025)</input>
-		</td>
-	</tr>
-	<tr>
-		<td>
-			<input id="mail">Mejladress (t.ex. valberedningen@f.kth.se)</input>
-		</td>
-	</tr>
-	<tr>
-		<td>
-			<input id="phone">Telefonnummer (t.ex. 123-503 97 22)</input>
-		</td>
-	</tr>
-	<tr>
-		<td>
-			<button type="button" onclick="writeSignature();">Skapa signatur</button>
-		</td>
-	</tr>
-</table>
-
-<h2>Förhandsvisning</h2>
-<div id="preview"></div>
-<button type="button" onclick="copySignature();">Kopiera signatur</button>
-
+<script>writeSignature();</script>
 </body>
-</html> 
+</html>
