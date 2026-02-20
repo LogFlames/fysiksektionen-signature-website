@@ -13,11 +13,15 @@ async function getTemplate() {
 }
 
 function getSignature(template) {
-	var signatureFields = ['name', 'job', 'year', 'mail', 'phone'];
+	var signatureFields = ['name', 'job', 'year', 'mail', 'phone', 'logo'];
 
 	return template.replace(
 		new RegExp("\\$" + signatureFields.join('|\\$'), 'gi'),
-		(match) => document.getElementById(match.substring(1)).value
+		function (match) {
+			var id = match.substring(1);
+			if (id === 'logo') return document.getElementById('namnd').value;
+			return document.getElementById(id).value;
+		}
 	);
 }
 

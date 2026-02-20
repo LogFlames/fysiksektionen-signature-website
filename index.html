@@ -62,6 +62,7 @@
 		margin-bottom: 0.2rem;
 	}
 
+	.field select,
 	.field input {
 		width: 100%;
 		padding: 0.55rem 0.75rem;
@@ -115,6 +116,13 @@
 
 	<h2>Uppgifter</h2>
 	<div class="fields">
+		<div class="field">
+			<label for="namnd">Nämnd</label>
+			<select id="namnd" onchange="writeSignature();">
+				<option value="http://f.kth.se/logo.png">Fysiksektionen</option>
+				<option value="https://f.kth.se/wp-content/uploads/fkmlogo_vit_Rityta-1.png">fkm*</option>
+			</select>
+		</div>
 		<div class="field">
 			<label for="name">För- och efternamn</label>
 			<input id="name" oninput="writeSignature();" placeholder="Wolfram Val">
